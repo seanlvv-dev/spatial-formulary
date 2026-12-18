@@ -12,9 +12,25 @@ data class Drug(
     val commonDose: String,
     val interactions: List<String>,
     val cautions: List<String>,
-)
+) {
+    val interactionCount: Int get() = interactions.size
+    val cautionCount: Int get() = cautions.size
+}
 
 object Formulary {
+
+    fun findByGeneric(generic: String): Drug? =
+        drugs.firstOrNull { it.generic.equals(generic.trim(), ignoreCase = true) }
+
+    fun search(query: String): List<Drug> {
+        val q = query.trim()
+        if (q.isEmpty()) return drugs
+        return drugs.filter { drug ->
+            drug.name.contains(q, ignoreCase = true) ||
+                drug.generic.contains(q, ignoreCase = true) ||
+                drug.classLabel.contains(q, ignoreCase = true)
+        }
+    }
 
     val drugs: List<Drug> = listOf(
         Drug(

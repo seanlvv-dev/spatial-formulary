@@ -87,6 +87,12 @@ private fun DrugCard(drug: Drug, active: Boolean, modifier: Modifier, onClick: (
         Text(text = drug.generic, fontSize = 12.sp, color = if (active) Color(0xFFDCE7FF) else Muted)
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = drug.classLabel, fontSize = 12.sp, color = if (active) Color.White else Body)
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "相互作用 ${drug.interactionCount} 条 · 注意点 ${drug.cautionCount} 条",
+            fontSize = 11.sp,
+            color = if (active) Color(0xFFB8CCFF) else Muted,
+        )
     }
 }
 
@@ -103,6 +109,12 @@ private fun DetailPanel(drug: Drug) {
             Text(text = drug.name, fontSize = 20.sp, color = Color.White)
             Spacer(modifier = Modifier.width(10.dp))
             Text(text = drug.generic, fontSize = 13.sp, color = Muted)
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = "${drug.interactionCount} 条相互作用 · ${drug.cautionCount} 条注意点",
+                fontSize = 12.sp,
+                color = Warn,
+            )
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(text = "常用剂量　" + drug.commonDose, fontSize = 13.sp, color = Body)
